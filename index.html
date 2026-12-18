@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AskMyDoc — Document se sawaal poochho (In-Browser RAG)</title>
+<meta name="description" content="AskMyDoc: paste any document, ask questions, get answers with source citations. Real chunking + TF-IDF retrieval running in your browser — a working RAG demo.">
+<meta property="og:title" content="AskMyDoc — Ask your document anything">
+<meta property="og:description" content="Chunking, retrieval and cited answers — RAG concepts running live in the browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e1512'/%3E%3Crect x='24' y='18' width='52' height='64' rx='6' fill='%23e8f5ec'/%3E%3Ccircle cx='58' cy='58' r='16' fill='none' stroke='%231d9e5f' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#"><span aria-hidden="true">🔎</span>Ask<em>MyDoc</em></a>
+  <span class="pill">In-browser RAG demo</span>
+</header>
+
+<main>
+  <section class="hero reveal">
+    <p class="eyebrow">RETRIEVAL-AUGMENTED GENERATION · LIVE DEMO</p>
+    <h1>Document do,<br><span>sawaal poochho.</span></h1>
+    <p class="sub">Paste any document — notes, policy, article. AskMyDoc splits it into chunks, finds the most relevant parts for your question, and answers <strong>with citations</strong>. Real chunking + TF-IDF retrieval, running entirely in your browser.</p>
+  </section>
+
+  <section class="pipeline reveal" aria-label="RAG pipeline">
+    <div class="step" id="stepDoc"><b>1</b><span>Document</span></div><i>→</i>
+    <div class="step" id="stepChunk"><b>2</b><span>Chunking</span></div><i>→</i>
+    <div class="step" id="stepIndex"><b>3</b><span>TF-IDF index</span></div><i>→</i>
+    <div class="step" id="stepRetrieve"><b>4</b><span>Retrieval</span></div><i>→</i>
+    <div class="step" id="stepAnswer"><b>5</b><span>Cited answer</span></div>
+  </section>
+
+  <section class="grid reveal">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>📄 Your document</h2>
+        <div class="head-actions">
+          <button class="btn ghost small" id="sampleBtn" type="button">Sample doc</button>
+          <label class="btn ghost small file-btn">Upload .txt<input type="file" id="fileInput" accept=".txt,.md,text/plain" hidden></label>
+        </div>
+      </div>
+      <textarea id="docInput" rows="12" placeholder="Yaha apna document paste karo… notes, article, policy, kuch bhi."></textarea>
+      <div class="doc-meta">
+        <span id="docStats">0 words · 0 chunks</span>
+        <label>Chunk size
+          <select id="chunkSize">
+            <option value="60">Small (60 words)</option>
+            <option value="110" selected>Medium (110 words)</option>
+            <option value="180">Large (180 words)</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn primary wide" id="indexBtn" type="button">⚙ Chunk &amp; index document</button>
+      <div class="chunks" id="chunks" aria-label="Document chunks"></div>
+    </div>
+
+    <div class="panel">
+      <h2>💬 Ask a question</h2>
+      <form class="ask-row" id="askForm">
+        <input id="question" placeholder="Sawaal likho… jaise: refund policy kya hai?" autocomplete="off">
+        <button class="btn primary" type="submit">Poochho</button>
+      </form>
+      <div class="chips" id="chips"></div>
+      <div class="answer" id="answer">
+        <p class="muted">Pehle document index karo, fir sawaal poochho. Jawab source chunks ke saath yaha aayega.</p>
+      </div>
+      <div class="history" id="history"></div>
+    </div>
+  </section>
+
+  <section class="how reveal">
+    <p class="eyebrow">INTERVIEW-READY CONCEPTS</p>
+    <h2>Ye RAG kaise kaam karta hai</h2>
+    <div class="how-grid">
+      <article><b>Chunking</b><p>Bade document ko chhote overlapping hisso mein toda jata hai, taaki search precise ho aur context na toote.</p></article>
+      <article><b>Indexing</b><p>Har chunk ke shabdon ka TF-IDF weight banta hai — jo shabd rare aur important hain, unka weight zyada.</p></article>
+      <article><b>Retrieval</b><p>Sawaal ko bhi vector banakar cosine similarity se sabse relevant chunks chune jate hain (top-k).</p></article>
+      <article><b>Cited answer</b><p>Jawab unhi chunks se banta hai, har line ke saath source chunk aur match % — hallucination ka chance kam.</p></article>
+    </div>
+    <div class="honest">
+      <h3>Honest label</h3>
+      <p>Ye ek <strong>in-browser RAG demo</strong> hai: retrieval TF-IDF se hota hai aur jawab extractive hai (document ki hi lines). Production RAG mein embeddings + vector database + LLM hota hai — concepts bilkul wahi hain jo yaha live chal rahe hain. Tumhara document browser se bahar kahin nahi jata.</p>
+    </div>
+  </section>
+</main>
+
+<footer><p>AskMyDoc · Chunking → Retrieval → Cited answers · 100% in-browser</p></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
