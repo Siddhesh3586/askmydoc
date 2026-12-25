@@ -1,0 +1,42 @@
+/* UNIQUE IDENTITY: Annotated Document Desk — paper sheets on a desk, red margin line, highlighter strokes, serif ink. */
+:root{--bg:#3a2e22;--panel:#fffaf0;--panel2:#fdf3dc;--line:#d9c9a8;--ink:#2b2118;--muted:#6f5d49;--green:#1d7a44;--green-d:#145c33;--amber:#b97a08}
+body{background:#3a2e22;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 90px);color:#f7ecd7;font-family:Georgia,"Times New Roman",serif}
+.grain{display:none}
+.topbar{background:#2e2419;border-bottom:3px double #c9a86a;backdrop-filter:none}
+.brand{color:#f7ecd7}.brand em{color:#ffd166}
+.pill{background:#fffaf0;color:#6f5d49;border-radius:3px;border:1px dashed #c9a86a}
+.hero{background:#fffaf0;color:var(--ink);border-radius:3px;padding:34px 30px 30px 52px;position:relative;box-shadow:0 24px 50px rgba(0,0,0,.45);background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(75,139,190,.16) 31px 32px)}
+.hero::before{content:"";position:absolute;top:0;bottom:0;left:38px;width:2px;background:rgba(200,60,60,.55)}
+.eyebrow{color:#b03a3a;font-family:ui-monospace,monospace}
+h1{font-family:Georgia,serif;font-weight:700}
+h1 span{background:linear-gradient(transparent 58%,#ffe58a 58%);color:inherit;padding:0 4px}
+.sub{color:#5d4c39}.sub strong{color:var(--ink)}
+.step{background:#fffaf0;color:#6f5d49;border-radius:3px;border:1px solid #d9c9a8;transform:rotate(-.6deg)}
+.step:nth-child(3){transform:rotate(.7deg)}.step.active{color:var(--ink);border-color:#b03a3a}
+.step b{border-radius:3px;background:#fdf3dc;color:#b03a3a;font-family:ui-monospace,monospace}
+.step.active b{background:#ffe58a;color:#5c4300}
+.panel{background:#fffaf0;color:var(--ink);border-radius:3px;border:1px solid #d9c9a8;border-left:6px solid #b03a3a;box-shadow:0 20px 44px rgba(0,0,0,.4)}
+.btn{border-radius:3px;background:#fdf3dc;color:var(--ink);border:1px solid #c9a86a;font-family:inherit}
+.btn.primary{background:#1d7a44;color:#fff;border-color:#145c33}
+textarea,.ask-row input{background:#fffdf6;color:var(--ink);border:1px solid #d9c9a8;border-radius:3px;background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(75,139,190,.14) 27px 28px);line-height:28px}
+.doc-meta select{background:#fdf3dc;color:var(--ink);border-radius:3px}
+.chunk{background:#fffdf6;border:1px solid #e3d3ae;border-left:5px solid #c9a86a;border-radius:2px;color:#5d4c39}
+.chunk b{color:#b03a3a}.chunk.hit{background:#fff3c4;border-left-color:#b97a08;color:var(--ink)}
+.chips button{background:#fdf3dc;border:1px dashed #c9a86a;color:#6f5d49;border-radius:3px;font-family:inherit}
+.answer{background:#fffdf6;border:1px solid #d9c9a8;border-left:6px solid #ffe58a;border-radius:2px;color:var(--ink)}
+.answer h3{color:#b03a3a}.answer .muted{color:#6f5d49}
+.cite{background:#ffe58a;color:#5c4300;border:1px solid #e0c34f;border-radius:2px}
+.score-bar{background:#eadfc2}.score-bar i{background:#1d7a44}
+.source{color:#6f5d49;border-top:1px dashed #c9a86a}
+.history div{background:#fdf3dc;border:1px solid #e3d3ae;border-radius:2px;color:#6f5d49}
+.history b{color:var(--ink)}
+section.how h2{color:#f7ecd7}
+.how-grid article{background:#fffaf0;color:var(--ink);border-radius:3px;border-top:5px solid #c9a86a;transform:rotate(-.4deg)}
+.how-grid article:nth-child(even){transform:rotate(.5deg)}
+.how-grid b{color:#b03a3a}.how-grid p{color:#6f5d49}
+.honest{background:#fff3c4;border:1px dashed #b97a08;border-radius:3px;color:var(--ink)}
+.honest h3{color:#8a5c00}.honest p{color:#5d4c39}
+footer{border-top:3px double #c9a86a;color:#d9c9a8}
+.toast{background:#fffaf0;color:var(--ink);border:2px solid #b03a3a;border-radius:3px}
+@media(max-width:640px){.hero{padding:26px 18px 24px 40px}.hero::before{left:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
